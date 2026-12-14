@@ -172,7 +172,12 @@ footer{padding:18px 0 calc(18px + var(--bottom));text-align:center;color:var(--m
       <div class="quote-card">
         <h2 class="bold"><span class="g">Get</span> <span class="y">Free</span> <span class="g">Quote</span></h2>
         <p class="sub">Fill this in — we will call or text you back.</p>
-        <form id="quote-form" novalidate>
+        <form id="quote-form" action="https://formsubmit.co/topnotchlandscapingsnowremoval@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New Quote Request - Lawn Installation & Landscaping">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://lawninstallation.ca/?sent=1#quote">
+          
           <div class="field">
             <label for="q-name">Name</label>
             <input id="q-name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
@@ -206,6 +211,7 @@ footer{padding:18px 0 calc(18px + var(--bottom));text-align:center;color:var(--m
           </div>
           <button class="btn btn-green" type="submit" id="q-submit">Send — Get My Free Quote</button>
           <p class="form-status" id="q-status" role="status" aria-live="polite"></p>
+          <p class="form-status" style="font-weight:600">Prefer email? <a href="mailto:topnotchlandscapingsnowremoval@gmail.com?subject=New%20Quote%20Request%20-%20Lawn%20Installation%20%26%20Landscaping">topnotchlandscapingsnowremoval@gmail.com</a> · Or call/text 604-499-6654</p>
         </form>
       </div>
     </div>
@@ -232,92 +238,12 @@ footer{padding:18px 0 calc(18px + var(--bottom));text-align:center;color:var(--m
 
 <footer>© Lawn Installation &amp; Landscaping · Langley, BC</footer>
 
+
 <script>
-(function () {
-  var form = document.getElementById('quote-form');
-  var status = document.getElementById('q-status');
-  var button = document.getElementById('q-submit');
-  var email = 'topnotchlandscapingsnowremoval@gmail.com';
-  var subject = 'New Quote Request - Lawn Installation & Landscaping';
-
-  function setStatus(text, kind) {
-    status.textContent = text;
-    status.className = 'form-status' + (kind ? ' ' + kind : '');
-  }
-
-  form.addEventListener('submit', function (event) {
-    event.preventDefault();
-    var fields = form.elements;
-    var data = {
-      name: fields.namedItem('name').value.trim(),
-      phone: fields.namedItem('phone').value.trim(),
-      service: fields.namedItem('service').value,
-      area: fields.namedItem('area').value.trim(),
-      address: fields.namedItem('address').value.trim(),
-      message: fields.namedItem('message').value.trim()
-    };
-
-    var required = [
-      ['name', 'your name'],
-      ['phone', 'your phone number'],
-      ['service', 'a service'],
-      ['area', 'your area / city'],
-      ['address', 'your address']
-    ];
-    for (var i = 0; i < required.length; i++) {
-      if (!data[required[i][0]]) {
-        setStatus('Please add ' + required[i][1] + '.', 'err');
-        fields.namedItem(required[i][0]).focus();
-        return;
-      }
-    }
-
-    button.disabled = true;
-    button.textContent = 'Sending...';
-    setStatus('', '');
-
-    fetch('https://formsubmit.co/ajax/' + email, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        name: data.name,
-        phone: data.phone,
-        'Service Needed': data.service,
-        'Area / City': data.area,
-        address: data.address,
-        message: data.message || '-',
-        _subject: subject,
-        _template: 'table',
-        _captcha: 'false'
-      })
-    }).then(function (response) {
-      if (!response.ok) throw new Error('Send failed');
-      return response.json().catch(function () { return {}; });
-    }).then(function (result) {
-      if (result && (result.success === false || result.success === 'false')) {
-        throw new Error('Send failed');
-      }
-      form.reset();
-      setStatus('Thanks, ' + data.name + '! Your quote request is sent. We will call or text you back soon.', 'ok');
-    }).catch(function () {
-      var body = [
-        'Name: ' + data.name,
-        'Phone: ' + data.phone,
-        'Service Needed: ' + data.service,
-        'Area / City: ' + data.area,
-        'Address: ' + data.address,
-        'Message: ' + (data.message || '-')
-      ].join('\n');
-      setStatus('Opening your email app to send it instead — just tap Send there. Or call/text 604-499-6654.', 'err');
-      window.location.href = 'mailto:' + email +
-        '?subject=' + encodeURIComponent(subject) +
-        '&body=' + encodeURIComponent(body);
-    }).then(function () {
-      button.disabled = false;
-      button.textContent = 'Send — Get My Free Quote';
-    });
-  });
-})();
+if (new URLSearchParams(location.search).get('sent') === '1') {
+  var st = document.getElementById('q-status');
+  if (st) { st.textContent = 'Thanks! Your quote request is sent. We will call or text you back soon.'; st.className = 'form-status ok'; }
+}
 </script>
 </body>
 </html>
