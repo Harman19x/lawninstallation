@@ -281,6 +281,7 @@ footer{padding:18px 0 calc(18px + var(--bottom));text-align:center;color:var(--m
     status.style.color = '';
   }
   function guardQuoteLink(event) {
+    updateQuoteLinks();
     if (!val('q-name') || !val('q-phone')) {
       event.preventDefault();
       status.textContent = 'Please add your name and phone number first.';
@@ -297,6 +298,7 @@ footer{padding:18px 0 calc(18px + var(--bottom));text-align:center;color:var(--m
   textLink.addEventListener('click', guardQuoteLink);
   emailLink.addEventListener('click', guardQuoteLink);
   updateQuoteLinks();
+  setInterval(updateQuoteLinks, 500);
 })();
 </script>
 </body>
