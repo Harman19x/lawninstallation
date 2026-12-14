@@ -270,8 +270,7 @@ footer{padding:18px 0 calc(18px + var(--bottom));text-align:center;color:var(--m
     ];
     var msg = val('q-message');
     if (msg) lines.push('Message: ' + msg);
-    var body = lines.join('
-');
+    var body = lines.join('\n');
     textLink.href = 'sms:+16044996654?&body=' + encodeURIComponent(body);
     emailLink.href = 'mailto:topnotchlandscapingsnowremoval@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     textLink.removeAttribute('aria-disabled');
