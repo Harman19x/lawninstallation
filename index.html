@@ -102,6 +102,19 @@ h1{margin:0;font-size:clamp(2.7rem,10.5vw,5.4rem);line-height:.96;letter-spacing
 .order .links{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:center;font-size:.95rem;font-weight:700}
 .order .links a{color:var(--green);overflow-wrap:anywhere;padding:6px 0}
 footer{padding:18px 0 calc(18px + var(--bottom));text-align:center;color:var(--muted);font-size:.92rem;font-weight:600;border-top:1px solid var(--line);background:#fff}
+
+/* muse-reviews-sticky */
+.reviews-strip-muse{display:flex;justify-content:center;padding:10px 16px;background:#ffffff;color:#0f4d24;font-weight:800;font-size:.98rem;text-align:center}
+.reviews-strip-muse a{color:inherit;text-decoration:none;display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+.reviews-strip-muse .stars-muse{color:#dd9200;letter-spacing:.08em}
+.reviews-strip-muse .see-muse{text-decoration:underline;text-underline-offset:3px;font-weight:700;font-size:.9rem}
+.sticky-quote-bar{display:none}
+@media(max-width:700px){
+ body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+ .sticky-quote-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#0f4d24;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));gap:8px;box-shadow:0 -4px 18px rgba(0,0,0,.22)}
+ .sticky-quote-bar a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;font-weight:800;font-size:.95rem;text-decoration:none;background:#fff;color:#0f4d24}
+ .sticky-quote-bar a.quote-muse{flex:1.35;background:#dd9200;color:#211600}
+}
 </style>
 </head>
 <body>
@@ -167,7 +180,8 @@ footer{padding:18px 0 calc(18px + var(--bottom));text-align:center;color:var(--m
     </div>
   </section>
 
-  <section class="quote" id="quote">
+  <div class="reviews-strip-muse"><a href="https://maps.app.goo.gl/DdqvUQqpnSh4dByCA" target="_blank" rel="noopener"><span class="stars-muse">★★★★★</span><span>5.0 on Google · 1 review</span><span class="see-muse">See reviews</span></a></div>
+<section class="quote" id="quote">
     <div class="wrap">
       <div class="quote-card">
         <h2 class="bold"><span class="g">Get</span> <span class="y">Free</span> <span class="g">Quote</span></h2>
@@ -300,5 +314,6 @@ footer{padding:18px 0 calc(18px + var(--bottom));text-align:center;color:var(--m
   setInterval(updateQuoteLinks, 500);
 })();
 </script>
+<nav class="sticky-quote-bar" aria-label="Quick contact"><a href="tel:+16044996654">Call</a><a href="sms:+16044996654?&amp;body=Hi%2C%20I%20need%20a%20free%20quote.">Text</a><a class="quote-muse" href="#quote">Get Free Quote</a></nav>
 </body>
 </html>
